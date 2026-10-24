@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 
 import Server from '@dr.pogodin/react-native-static-server';
 import { useFocusEffect } from '@react-navigation/native';
-import * as Sentry from '@sentry/react-native';
 import { Platform, StyleSheet } from 'react-native';
 import VideoPlayer from 'react-native-media-console';
 // import SystemNavigationBar from 'react-native-system-navigation-bar';
@@ -13,7 +12,13 @@ import { useTranslate } from '../../i18n/useTranslate';
 import { RootStackNativePlayerScreenProps } from '../../routes';
 import { createEpisodeProgressKey, useActiveSeriesStore } from '../../services';
 import { useLayoutMessageService } from '../../services/layout-info';
-import { storageGetData, storageStoreData, logger } from '../../utils';
+import {
+  addBreadcrumb,
+  logger,
+  reportError,
+  storageGetData,
+  storageStoreData,
+} from '../../utils';
 
 export function NativeVideoPlayerScreen({
   route,
@@ -113,13 +118,14 @@ export function NativeVideoPlayerScreen({
   };
 
   const handleVideoLoad = async () => {
+    addBreadcrumb(`[PLAYER] load series=${seriesId} episode=${episodeNumber}`);
     const episode = episodeActions.getEpisode(episodeNumber);
     const progress = await storageGetData<OnProgressData>(storageKey);
 
     const currentTime =
       episode.progress !== 0 && episode.progress >= (progress?.currentTime ?? 0)
         ? episode.progress
-        : (progress?.currentTime ?? 0);
+        : progress?.currentTime ?? 0;
 
     console.log(uri);
     if (videoPlayer) {
@@ -139,7 +145,7 @@ export function NativeVideoPlayerScreen({
           ignoreSilentSwitch="ignore"
           onError={error => {
             logger('VideoPlayer').warn('Error', error);
-            Sentry.captureException(error);
+            reportError(error);
             setAndShowMessage(
               translate('anime_episodes.player.errors.failed_to_play'),
             );
@@ -178,7 +184,7 @@ export function NativeVideoPlayerScreen({
           }}
           onError={(error: unknown) => {
             logger('VideoPlayer').warn('Error', error);
-            Sentry.captureException(error);
+            reportError(error);
             setAndShowMessage(
               translate('anime_episodes.player.errors.failed_to_play'),
             );

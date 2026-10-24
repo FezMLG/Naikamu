@@ -6,13 +6,13 @@ import {
   signInWithCredential,
 } from '@react-native-firebase/auth';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
-import * as Sentry from '@sentry/react-native';
 import { Image, Pressable, StyleSheet, Text } from 'react-native';
 
 import { useTranslate } from '../../i18n/useTranslate';
 import { useUserService } from '../../services/auth/user.service';
 import { useLayoutMessageService } from '../../services/layout-info';
 import { colors, defaultRadius, fontStyles } from '../../styles';
+import { reportError } from '../../utils';
 import { ActivityIndicator } from '../atoms';
 
 GoogleSignin.configure({
@@ -58,7 +58,7 @@ export function GoogleSignIn() {
             }
           })
           .catch(error => {
-            Sentry.captureException(error);
+            reportError(error);
             setAndShowMessage(translate('auth.google_sign_in_error'));
             setIsLoading(false);
           })

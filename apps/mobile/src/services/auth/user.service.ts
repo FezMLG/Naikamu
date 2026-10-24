@@ -66,7 +66,7 @@ export const useUserService = () => {
     const user = userStorage.getUser();
 
     if (user) {
-      logger('readUserFromStorage').info(user);
+      logger('readUserFromStorage').info(user.uid);
       userActions.setUser(user);
     }
   };

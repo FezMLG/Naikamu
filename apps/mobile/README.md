@@ -37,7 +37,7 @@ Get them from a maintainer and place them at the paths below before building.
 | `ios/Prod/GoogleService-Info.plist` | Firebase config for the `Naikamu` (production) iOS target |
 
 `.env`, `.env.development`, `.env.staging`, `.env.production` are tracked and hold non-secret config
-(`ENV`, `API_URL`, `SENTRY_DSN`). Put local overrides in `.env*.local` files, which are ignored.
+(`APP_ENV`, `API_URL`). Put local overrides in `.env*.local` files, which are ignored.
 
 ## Release
 
@@ -45,8 +45,6 @@ Everything from [Development](#development), plus:
 
 | File | Purpose |
 |------|---------|
-| `android/sentry.properties` | Sentry source map / debug symbol upload for Android (`defaults.url`, `defaults.org`, `defaults.project`, `auth.token`) |
-| `ios/sentry.properties` | Same as above, used by the Xcode dSYM upload build phase |
 | `android/app/gradle.properties` | Release signing: `MYAPP_UPLOAD_STORE_FILE`, `MYAPP_UPLOAD_KEY_ALIAS`, `MYAPP_UPLOAD_STORE_PASSWORD`, `MYAPP_UPLOAD_KEY_PASSWORD` |
 | `android/app/<name>.keystore` | Upload keystore referenced by `MYAPP_UPLOAD_STORE_FILE` |
 | Google Play service account JSON | Path set in `json_key_file` in `android/fastlane/Appfile`, needed for fastlane uploads |
@@ -69,7 +67,3 @@ In the console run:
 ```shell
 ln -s $(which node) /usr/local/bin/node
 ```
-
-Cause of the issue: Sentry
-
-Documentation: https://docs.sentry.io/platforms/react-native/troubleshooting/#using-node-with-nvm-or-volta
