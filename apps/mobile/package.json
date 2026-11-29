@@ -1,7 +1,7 @@
 {
   "name": "@naikamu/mobile",
-  "version": "0.17.6",
-  "codeVersion": "83",
+  "version": "0.18.0",
+  "codeVersion": "84",
   "apiVersion": "1.5.x",
   "private": true,
   "engines": {
@@ -56,7 +56,6 @@
     "@react-navigation/material-top-tabs": "7.8.0",
     "@react-navigation/native": "7.5.0",
     "@react-navigation/native-stack": "7.20.0",
-    "@sentry/react-native": "~7.11.0",
     "@tanstack/react-query": "5.104.2",
     "axios": "1.20.0",
     "babel-preset-expo": "~57.0.15",

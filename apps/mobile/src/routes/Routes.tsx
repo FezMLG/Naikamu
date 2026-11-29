@@ -5,6 +5,7 @@ import { NavigationContainer, Theme } from '@react-navigation/native';
 
 import { SplashScreen } from '../screens';
 import { useUserStore } from '../services/auth/user.store';
+import { addBreadcrumb } from '../utils';
 
 import { AuthStack, AuthStackRoutesNames } from './auth';
 import {
@@ -43,6 +44,7 @@ function Routes({ theme }: { theme: Theme }) {
         const currentRouteName = navigationRef.current?.getCurrentRoute().name;
 
         if (previousRouteName !== currentRouteName) {
+          addBreadcrumb(`[NAV] ${currentRouteName}`);
           await logScreenView(getAnalytics(), {
             screen_name: currentRouteName,
             screen_class: currentRouteName,

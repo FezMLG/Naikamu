@@ -78,7 +78,7 @@ export const useAppLoadService = () => {
       userService.setLoggedUser();
       const user = userActions.getUser();
 
-      logger('handleLoginCheck').info(user);
+      logger('handleLoginCheck').info(user?.uid);
       if (user && !user.emailVerified) {
         navigation.navigate(AuthStackRoutesNames.VerifyEmail);
       }

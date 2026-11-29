@@ -1,6 +1,8 @@
 import * as RNFS from '@dr.pogodin/react-native-fs';
 import pino from 'pino';
 
+import { addBreadcrumb } from './crashlytics';
+
 const logsFilePrefix = 'logs';
 const logsFileExtension = 'txt';
 const logsPath = RNFS.DocumentDirectoryPath + '/logs';
@@ -89,6 +91,7 @@ export const logger = (source: string) => ({
     });
 
     writeLogToFile(logEntry);
+    addBreadcrumb(`[INFO] ${source} ${message}`);
 
     return logObject;
   },
@@ -105,6 +108,7 @@ export const logger = (source: string) => ({
     });
 
     writeLogToFile(logEntry);
+    addBreadcrumb(`[WARN] ${source} ${message}`);
 
     return logObject;
   },

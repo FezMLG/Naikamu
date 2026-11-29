@@ -9,12 +9,12 @@ import {
   getAuth,
   signInWithCredential,
 } from '@react-native-firebase/auth';
-import * as Sentry from '@sentry/react-native';
 
 import { useTranslate } from '../../i18n/useTranslate';
 import { useUserService } from '../../services/auth/user.service';
 import { useLayoutMessageService } from '../../services/layout-info';
 import { defaultRadius } from '../../styles';
+import { reportError } from '../../utils';
 
 /**
  * Note the sign-in request can error, e.g., if the user cancels the sign-in.
@@ -77,7 +77,7 @@ export function SignInWithApple() {
                 userService.setLoggedUser();
               })
               .catch(error => {
-                Sentry.captureException(error);
+                reportError(error);
                 setAndShowMessage(translate('auth.apple_sign_in_error'));
               })
           }
